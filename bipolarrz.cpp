@@ -3,6 +3,8 @@ using namespace std;
 
 int main() {
     int bits[] = {1, 0, 1, 1, 0, 1};
+
+    
     int level = 1;
 
     cout << "+V ";

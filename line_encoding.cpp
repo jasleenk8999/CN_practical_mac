@@ -45,24 +45,37 @@ int main()
         case 2:
         {
             cout << "+V ";
-            for (int b : bits)
-                cout << (b == 1 ? "________" : "        ");
 
-            cout << "\n   ";
-            for (int b : bits)
-                cout << (b == 1 ? "    |   " : "        ");
+    for (int b : bits)
+        cout << (b == 0 ? "____    " : "        ");
 
-            cout << "\n0V ";
-            for (int b : bits)
-                cout << "--------";
+    cout << "\n   ";
 
-            cout << "\n   ";
-            for (int b : bits)
-                cout << (b == 0 ? "    |   " : "        ");
+    for (int b : bits)
+        cout << (b == 0 ? "    |   " : "        ");
 
-            cout << "\n-V ";
-            for (int b : bits)
-                cout << (b == 0 ? "________" : "        ");
+    cout << "\n   +";
+
+    for (int b : bits)
+        cout << "--------";
+
+    cout << "> Time\n";
+
+    cout << "   ";
+
+    for (int b : bits)
+        cout << (b == 1 ? "    |   " : "        ");
+
+    cout << "\n0V ";
+
+    for (int b : bits)
+        cout << (b == 1 ? "____    " : "        ");
+
+    cout << "\n\n   ";
+
+    for (int b : bits)
+        cout << "  " << b << "     ";
+
 
             break;
         }
@@ -71,16 +84,36 @@ int main()
         case 3:
         {
             cout << "+V ";
-            for (int b : bits)
-                cout << (b == 1 ? "____    " : "        ");
 
-            cout << "\n   ";
-            for (int b : bits)
-                cout << (b == 1 ? "    |   " : "        ");
+    for (int b : bits)
+        cout << (b == 1 ? "____    " : "        ");
 
-            cout << "\n-V ";
-            for (int b : bits)
-                cout << (b == 0 ? "____    " : "        ");
+    cout << "\n   ";
+
+    for (int b : bits)
+        cout << (b == 1 ? "    |   " : "        ");
+
+    cout << "\n0  ";
+
+    for (int b : bits)
+        cout << "________";
+
+    cout << "\n   ";
+
+    for (int b : bits)
+        cout << (b == 0 ? "    |   " : "        ");
+
+    cout << "\n-V ";
+
+    for (int b : bits)
+        cout << (b == 0 ? "____    " : "        ");
+
+    cout << "\n\n   ";
+
+    for (int b : bits)
+        cout << "  " << b << "     ";
+
+    cout << "\n";
 
             break;
         }
@@ -88,17 +121,36 @@ int main()
         // 4. POLAR RZ INVERTED
         case 4:
         {
+            int level = -1;
             cout << "+V ";
-            for (int b : bits)
-                cout << (b == 0 ? "____    " : "        ");
 
-            cout << "\n   ";
-            for (int b : bits)
-                cout << (b == 0 ? "    |   " : "        ");
+    for (int b : bits) {
+        if (b == 1)
+            level = -level;
 
-            cout << "\n-V ";
-            for (int b : bits)
-                cout << (b == 1 ? "____    " : "        ");
+        cout << (level == 1 ? "____    " : "        ");
+    }
+    cout << "\n   ";
+    cout << "\n0V ";
+
+    for (int b : bits)
+        cout << "--------";
+
+    cout << "\n-V ";
+
+    level = -1;
+
+    for (int b : bits) {
+        if (b == 1)
+            level = -level;
+
+        cout << (level == -1 ? "____    " : "        ");
+    }
+
+    cout << "\n\n   ";
+
+    for (int b : bits)
+        cout << "  " << b << "     ";
 
             break;
         }
@@ -140,34 +192,35 @@ int main()
         // 6. BIPOLAR DIFFERENTIAL
         case 6:
         {
-            int level = 1;
-
             cout << "+V ";
-            for (int b : bits)
-            {
-                cout << (b == 1 && level == 1 ?
-                         "____    " : "        ");
 
-                if (b == 1)
-                    level = -level;
-            }
+    for (int i = 0; i < 6; i++)
+        cout << (i == 0 ? "    ____" : (bits[i] == 1 ? "____    " : "________"));
 
-            cout << "\n0V ";
-            for (int b : bits)
-                cout << "--------";
+    cout << "\n   ";
 
-            level = 1;
+    for (int i = 0; i < 6; i++)
+        cout << (i == 0 || bits[i] == 1 ? "    |   " : "        ");
 
-            cout << "\n-V ";
-            for (int b : bits)
-            {
-                cout << (b == 1 && level == -1 ?
-                         "____    " : "        ");
+    cout << "\n0V ";
 
-                if (b == 1)
-                    level = -level;
-            }
+    for (int i = 0; i < 6; i++)
+        cout << "--------";
 
+    cout << "\n   ";
+
+    for (int i = 0; i < 6; i++)
+        cout << (i == 0 || bits[i] == 1 ? "    |   " : "        ");
+
+    cout << "\n-V ";
+
+    for (int i = 0; i < 6; i++)
+        cout << (i == 0 ? "____    " : (bits[i] == 1 ? "    ____" : "        "));
+
+    cout << "\n\n   ";
+
+    for (int b : bits)
+        cout << "  " << b << "     ";
             break;
         }
 
